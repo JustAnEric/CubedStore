@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Example</title>
+</head>
+<body>
+    <pre>
+        <code>
+<span class="y">@</span><span class="b">self</span><span class="y">.get</span><span class="dy">(</span><span class="br">'/products'</span><span class="dy">)</span>
+async def products_main():
+    request.authorization = request.authorization or type('Auth', (), {'token': None})()
+    if not request.authorization:
+        return {"status": "error", "exitcode": 401, "message": "Unauthorized"}, 401
+    if request.authorization.token != root.cfg.config.api_key:
+        return {"status": "error", "exitcode": 401, "message": "Unauthorized"}, 401
+    return { 
+        "status": "success", 
+        "exitcode": 200, 
+        "products": [
+            {"Id": x[0], "Name": x[1], "Description": x[2], "Price": x[3], "Image": x[4]} 
+        for x in root.db[1].get_products()] or json.load(open('default_products.json'))
+    }
+        </code>
+    </pre>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Quart==0.19.6
+scikit-learn==1.7.1

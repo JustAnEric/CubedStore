@@ -1,0 +1,15 @@
+{
+    "promo_codes": [
+        {
+            "code": "SUMMER21",
+            "discount_percentage": 15,
+            "max_discount_price": 5,
+            "valid": true
+        },
+        {
+            "code": "WELCOME10",
+            "discount_price": 10,
+            "valid": true
+        }
+    ]
+}
